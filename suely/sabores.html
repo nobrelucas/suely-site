@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Nossos Sabores – Suely Produtos Gourmet</title>
+  <meta name="description" content="Conheça todos os sabores e produtos da Suely Produtos Gourmet: Garrafinhas Gourmet, Premium, Sorvete Self-Service e muito mais!" />
+
+  <link rel="icon" type="image/jpeg" href="assets/icons/logo.jpeg" />
+
+  <!-- Reutiliza os mesmos CSS base do projeto -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sabores.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       HEADER — mesmo padrão do index.html
+  ══════════════════════════════════════ -->
+  <header class="sabores-page-header">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/icons/logo.jpeg" alt="Logo Suely Produtos Gourmet" />
+      <div class="nav-logo-text">
+        Suely Produtos Gourmet
+        <small>Sobremesas Geladas ✨</small>
+      </div>
+    </a>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       HERO DA PÁGINA
+  ══════════════════════════════════════ -->
+  <section class="sabores-hero">
+    <div class="sabores-hero-blob b1"></div>
+    <div class="sabores-hero-blob b2"></div>
+
+    <div class="sabores-hero-badge">Cardápio completo</div>
+    <h1>Nossos <em>sabores</em></h1>
+    <p>Garrafinhas, sorvetes e picolés feitas com ingredientes selecionados. Escolha o seu favorito!</p>
+
+    <!-- Drip de transição -->
+    <div class="sabores-hero-drip" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 283.5 27.8" preserveAspectRatio="none">
+        <path fill="#ffffff" d="M283.5,9.7c0,0-7.3,4.3-14,4.6c-6.8,0.3-12.6,0-20.9-1.5c-11.3-2-33.1-10.1-44.7-5.7s-12.1,4.6-18,7.4c-6.6,3.2-20,9.6-36.6,9.3C131.6,23.5,99.5,7.2,86.3,8c-1.4,0.1-6.6,0.8-10.5,2c-3.8,1.2-9.4,3.8-17,4.7c-3.2,0.4-8.3,1.1-14.2,0.9c-1.5-0.1-6.3-0.4-12-1.6c-5.7-1.2-11-3.1-15.8-3.7C6.5,9.2,0,10.8,0,10.8V27.8h283.5V9.7z"/>
+        <path fill="#ffffff" d="M269.6,18c-0.1-0.1-4.6,0.3-7.2,0c-7.3-0.7-17-3.2-16.6-2.9c0.4,0.3,13.7,3.1,17,3.3C267.7,18.8,269.7,18,269.6,18z"/>
+        <path fill="#ffffff" d="M227.4,9.8c-0.2-0.1-4.5-1-9.5-1.2c-5-0.2-12.7,0.6-12.3,0.5c0.3-0.1,5.9-1.8,13.3-1.2S227.6,9.9,227.4,9.8z"/>
+        <path fill="#ffffff" d="M154.5,26.7c-0.1-0.1-4.6,0.3-7.2,0c-7.3-0.7-17-3.2-16.6-2.9c0.4,0.3,13.7,3.1,17,3.3C152.6,27.5,154.6,26.8,154.5,26.7z"/>
+        <path fill="#ffffff" d="M41.9,19.3c0,0,1.2-0.3,2.9-0.1c1.7,0.2,5.8,0.9,8.2,0.7c4.2-0.4,7.4-2.7,7-2.6c-0.4,0-4.3,2.2-8.6,1.9c-1.8-0.1-5.1-0.5-6.7-0.4S41.9,19.3,41.9,19.3z"/>
+        <path fill="#ffffff" d="M15.6,13.2c0-0.1,4.3,0,6.7,0.5c2.4,0.5,5,1.9,5,2c0,0.1-2.7-0.8-5.1-1.4C19.9,13.7,15.7,13.3,15.6,13.2z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FILTROS DE CATEGORIA
+       (funcionalidade via JS no final)
+  ══════════════════════════════════════ -->
+  <div class="sabores-filtros">
+    <button class="filtro-btn ativo" data-filtro="todos">Todos</button>
+    <button class="filtro-btn" data-filtro="gourmet">Garrafinha Gourmet</button>
+    <button class="filtro-btn" data-filtro="premium">✨ Garrafinha Premium</button>
+    <button class="filtro-btn" data-filtro="self">Self-Service</button>
+    <button class="filtro-btn" data-filtro="outros">Outros Produtos</button>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       CATEGORIA 1 — GARRAFINHA GOURMET
+  ══════════════════════════════════════ -->
+  <section class="sabores-secao" id="sec-gourmet" data-categoria="gourmet">
+    <div class="sabores-secao-header">
+      <div class="secao-info">
+        <h2>Garrafinha Gourmet</h2>
+        <p>Porção individual 150ml · R$ 8,00</p>
+      </div>
+    </div>
+
+    <div class="sabores-grid">
+
+      <!-- ─────────────────────────────────
+           SABOR: Morango
+           FOTO: salve como assets/images/sabores/gourmet-morango.jpg
+           Tamanho recomendado: 400×320px
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-gourmet">
+        <div class="sabor-card-foto">
+          <!-- Quando tiver foto, substitua o emoji pela linha abaixo:
+          <img src="assets/images/sabores/gourmet-morango.jpg" alt="Garrafinha Gourmet Morango" /> -->
+          🍓
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Morango</div>
+          <p class="sabor-card-desc">Cremoso e com pedaços de morango fresco.</p>
+          <span class="sabor-card-tag tag-gourmet">Gourmet</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           SABOR: Chocolate
+           FOTO: salve como assets/images/sabores/gourmet-chocolate.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-gourmet">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/gourmet-chocolate.jpg" alt="Garrafinha Gourmet Chocolate" /> -->
+          🍫
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Chocolate</div>
+          <p class="sabor-card-desc">Intenso e encorpado com calda especial.</p>
+          <span class="sabor-card-tag tag-gourmet">Gourmet</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           SABOR: Coco
+           FOTO: salve como assets/images/sabores/gourmet-coco.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-gourmet">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/gourmet-coco.jpg" alt="Garrafinha Gourmet Coco" /> -->
+          🥥
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Coco</div>
+          <p class="sabor-card-desc">Com leite condensado e pedaços de coco fresco.</p>
+          <span class="sabor-card-tag tag-gourmet">Gourmet</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           SABOR: Maracujá
+           FOTO: salve como assets/images/sabores/gourmet-maracuja.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-gourmet">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/gourmet-maracuja.jpg" alt="Garrafinha Gourmet Maracujá" /> -->
+          🟡
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Maracujá</div>
+          <p class="sabor-card-desc">Azedinho na medida certa, com polpa natural.</p>
+          <span class="sabor-card-tag tag-gourmet">Gourmet</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           SABOR: Limão
+           FOTO: salve como assets/images/sabores/gourmet-limao.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-gourmet">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/gourmet-limao.jpg" alt="Garrafinha Gourmet Limão" /> -->
+          🍋
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Limão Siciliano</div>
+          <p class="sabor-card-desc">Refrescante, cítrico e levemente adocicado.</p>
+          <span class="sabor-card-tag tag-gourmet">Gourmet</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           ADICIONAR NOVO SABOR GOURMET:
+           1. Duplique este bloco
+           2. Troque o emoji e os textos
+           3. Adicione o caminho da foto no comentário
+      ───────────────────────────────── -->
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       CATEGORIA 2 — GARRAFINHA PREMIUM
+  ══════════════════════════════════════ -->
+  <section class="sabores-secao" id="sec-premium" data-categoria="premium">
+    <div class="sabores-secao-header">
+      <div class="secao-info">
+        <h2>Garrafinha Premium</h2>
+        <p>Porção individual 150ml · R$ 10,00</p>
+      </div>
+    </div>
+
+    <div class="sabores-grid">
+
+      <!-- ─────────────────────────────────
+           SABOR: Manga com Tajin
+           FOTO: salve como assets/images/sabores/premium-manga-tajin.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-premium">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/premium-manga-tajin.jpg" alt="Garrafinha Premium Manga com Tajin" /> -->
+          🥭
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Manga com Tajin</div>
+          <p class="sabor-card-desc">Combinação agridoce com toque picante exclusivo.</p>
+          <span class="sabor-card-tag tag-premium">Premium</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           SABOR: Uva com Cream Cheese
+           FOTO: salve como assets/images/sabores/premium-uva-cream-cheese.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-premium">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/premium-uva-cream-cheese.jpg" alt="Garrafinha Premium Uva com Cream Cheese" /> -->
+          🍇
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Uva com Cream Cheese</div>
+          <p class="sabor-card-desc">Sofisticado e cremoso com uva italiana.</p>
+          <span class="sabor-card-tag tag-premium">Premium</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           SABOR: Chocolate Belga
+           FOTO: salve como assets/images/sabores/premium-chocolate-belga.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-premium">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/premium-chocolate-belga.jpg" alt="Garrafinha Premium Chocolate Belga" /> -->
+          🍫
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Chocolate Belga</div>
+          <p class="sabor-card-desc">Feito com chocolate 70% cacau importado.</p>
+          <span class="sabor-card-tag tag-premium">Premium</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           SABOR: Morango com Champagne
+           FOTO: salve como assets/images/sabores/premium-morango-champagne.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-premium">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/premium-morango-champagne.jpg" alt="Garrafinha Premium Morango com Champagne" /> -->
+          🍓
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Morango com Champagne</div>
+          <p class="sabor-card-desc">Elegante, refrescante e sofisticado.</p>
+          <span class="sabor-card-tag tag-premium">Premium</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           ADICIONAR NOVO SABOR PREMIUM:
+           1. Duplique este bloco
+           2. Troque o emoji e os textos
+           3. Adicione o caminho da foto no comentário
+      ───────────────────────────────── -->
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       CATEGORIA 3 — SORVETE SELF-SERVICE
+  ══════════════════════════════════════ -->
+  <section class="sabores-secao" id="sec-self" data-categoria="self">
+    <div class="sabores-secao-header">
+      <div class="secao-info">
+        <h2>Sorvete Self-Service</h2>
+        <p>No peso · R$ 5,90 / 100g</p>
+      </div>
+    </div>
+
+    <div class="sabores-grid">
+
+      <!-- ─────────────────────────────────
+           SABOR: Creme
+           FOTO: salve como assets/images/sabores/self-creme.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-self">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/self-creme.jpg" alt="Sorvete Self-Service Creme" /> -->
+          🍦
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Creme</div>
+          <p class="sabor-card-desc">Clássico, suave e irresistível.</p>
+          <span class="sabor-card-tag tag-self">Self-Service</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           SABOR: Chocolate
+           FOTO: salve como assets/images/sabores/self-chocolate.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-self">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/self-chocolate.jpg" alt="Sorvete Self-Service Chocolate" /> -->
+          🍫
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Chocolate</div>
+          <p class="sabor-card-desc">Encorpado e com sabor intenso de cacau.</p>
+          <span class="sabor-card-tag tag-self">Self-Service</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           SABOR: Morango
+           FOTO: salve como assets/images/sabores/self-morango.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-self">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/self-morango.jpg" alt="Sorvete Self-Service Morango" /> -->
+          🍓
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Morango</div>
+          <p class="sabor-card-desc">Fresco e naturalmente adoçado.</p>
+          <span class="sabor-card-tag tag-self">Self-Service</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           SABOR: Flocos
+           FOTO: salve como assets/images/sabores/self-flocos.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-self">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/self-flocos.jpg" alt="Sorvete Self-Service Flocos" /> -->
+          ✨
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Flocos</div>
+          <p class="sabor-card-desc">Creme com flocos crocantes de chocolate.</p>
+          <span class="sabor-card-tag tag-self">Self-Service</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           SABOR: Coco
+           FOTO: salve como assets/images/sabores/self-coco.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-self">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/self-coco.jpg" alt="Sorvete Self-Service Coco" /> -->
+          🥥
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Coco</div>
+          <p class="sabor-card-desc">Tropical e cremoso com coco ralado.</p>
+          <span class="sabor-card-tag tag-self">Self-Service</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           SABOR: Açaí
+           FOTO: salve como assets/images/sabores/self-acai.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-self">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/self-acai.jpg" alt="Sorvete Self-Service Açaí" /> -->
+          🫐
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Açaí</div>
+          <p class="sabor-card-desc">Puro sabor nordestino com textura cremosa.</p>
+          <span class="sabor-card-tag tag-self">Self-Service</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           ADICIONAR NOVO SABOR SELF-SERVICE:
+           1. Duplique este bloco
+           2. Troque o emoji e os textos
+           3. Adicione o caminho da foto no comentário
+      ───────────────────────────────── -->
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       CATEGORIA 4 — OUTROS PRODUTOS
+       (picolés, açaí, etc.)
+  ══════════════════════════════════════ -->
+  <section class="sabores-secao" id="sec-outros" data-categoria="outros">
+    <div class="sabores-secao-header">
+      <div class="secao-info">
+        <h2>Outros Produtos</h2>
+        <p>Consulte valores pelo WhatsApp</p>
+      </div>
+    </div>
+
+    <div class="sabores-grid">
+
+      <!-- ─────────────────────────────────
+           PRODUTO: Picolé de Morango
+           FOTO: salve como assets/images/sabores/picole-morango.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-outros">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/picole-morango.jpg" alt="Picolé de Morango" /> -->
+          🍡
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Picolé de Morango</div>
+          <p class="sabor-card-desc">Artesanal, feito com fruta natural.</p>
+          <span class="sabor-card-tag tag-outros">Picolé</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           PRODUTO: Picolé de Chocolate
+           FOTO: salve como assets/images/sabores/picole-chocolate.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-outros">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/picole-chocolate.jpg" alt="Picolé de Chocolate" /> -->
+          🍫
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Picolé de Chocolate</div>
+          <p class="sabor-card-desc">Com cobertura crocante de chocolate.</p>
+          <span class="sabor-card-tag tag-outros">Picolé</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           PRODUTO: Picolé de Limão
+           FOTO: salve como assets/images/sabores/picole-limao.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-outros">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/picole-limao.jpg" alt="Picolé de Limão" /> -->
+          🍋
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Picolé de Limão</div>
+          <p class="sabor-card-desc">Refrescante e cítrico, ideal pro verão.</p>
+          <span class="sabor-card-tag tag-outros">Picolé</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           PRODUTO: Açaí na Tigela
+           FOTO: salve como assets/images/sabores/acai-tigela.jpg
+      ───────────────────────────────── -->
+      <div class="sabor-card cat-outros">
+        <div class="sabor-card-foto">
+          <!-- <img src="assets/images/sabores/acai-tigela.jpg" alt="Açaí na Tigela" /> -->
+          🫐
+        </div>
+        <div class="sabor-card-info">
+          <div class="sabor-card-nome">Açaí na Tigela</div>
+          <p class="sabor-card-desc">Puro ou com complementos à sua escolha.</p>
+          <span class="sabor-card-tag tag-outros">Açaí</span>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           ADICIONAR NOVO PRODUTO:
+           1. Duplique este bloco
+           2. Troque o emoji, nome e descrição
+           3. Ajuste a tag (Picolé / Açaí / etc.)
+           4. Adicione o caminho da foto no comentário
+           5. Crie a pasta assets/images/sabores/ se ainda não existir
+      ───────────────────────────────── -->
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       CTA — CHAMAR PARA O WHATSAPP
+  ══════════════════════════════════════ -->
+  <section class="sabores-cta">
+    <h2>Não achou o sabor que queria?</h2><br>
+    <a
+      href="https://wa.me/5583993064889?text=Olá!%20Vim%20pela%20página%20de%20sabores%20e%20quero%20saber%20mais!"
+      target="_blank"
+      rel="noopener"
+      class="btn-consulta"
+    >Consulte pelo WhatsApp</a>
+  </section>
+  
+  <a id="wa-btn" href="https://wa.me/5583993064889?text=Olá!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido!"
+    target="_blank" rel="noopener" title="Falar no WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="white">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  </a>
+  <!-- ══════════════════════════════════════
+       FOOTER SIMPLIFICADO
+  ══════════════════════════════════════ -->
+  <footer class="sabores-footer">
+    <p>
+      ©2026 Suely Produtos Gourmet — Todos os direitos reservados.
+      <br><a href="index.html">Voltar à página inicial</a>
+    </p>
+  </footer>
+
+  <!-- ══════════════════════════════════════
+       JS — Filtro de categorias
+  ══════════════════════════════════════ -->
+  <script>
+    const botoes  = document.querySelectorAll('.filtro-btn');
+    const secoes  = document.querySelectorAll('.sabores-secao');
+
+    botoes.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filtro = btn.dataset.filtro;
+
+        // Atualiza botão ativo
+        botoes.forEach(b => b.classList.remove('ativo'));
+        btn.classList.add('ativo');
+
+        // Mostra/esconde seções
+        secoes.forEach(sec => {
+          if (filtro === 'todos' || sec.dataset.categoria === filtro) {
+            sec.style.display = '';
+          } else {
+            sec.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

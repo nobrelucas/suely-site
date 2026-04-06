@@ -1,0 +1,221 @@
+/* ============================================================
+   HEADER.CSS — Navbar unificado + Hamburger Menu Mobile
+   ============================================================ */
+
+nav {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 200;
+  background: var(--pink);
+  border-bottom: 4px solid var(--yellow);
+  padding: 10px 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Logo + nome à esquerda */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav-logo img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--yellow);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
+  background: var(--white);
+}
+
+.nav-logo-text {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.05rem;
+  color: var(--white) !important;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-logo-text small {
+  font-family: 'Nunito', sans-serif;
+  font-size: .72rem;
+  font-weight: 600;
+  opacity: .85;
+}
+
+/* Links de navegação */
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+nav ul a {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .9rem;
+  color: var(--white) !important;
+  transition: color .2s;
+  display: inline-block;
+}
+
+nav ul a:hover {
+  color: var(--yellow) !important;
+  transition: transform 0.3s ease;
+  transform: scale(1.07);
+}
+
+/* Active nav link */
+nav ul a.active {
+  color: var(--yellow) !important;
+}
+
+/* Botão CTA */
+.nav-cta {
+  background: var(--yellow) !important;
+  color: var(--brown) !important;
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  font-weight: 800 !important;
+  transition: background .2s, transform .15s !important;
+}
+
+.nav-cta:hover {
+  background: var(--yellow-d) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ── Hamburger Button ── */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.nav-hamburger span {
+  display: block;
+  width: 24px;
+  height: 2.5px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: transform .3s ease, opacity .3s ease;
+  transform-origin: center;
+}
+
+/* Animação X quando aberto */
+.nav-hamburger.open span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+.nav-hamburger.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.nav-hamburger.open span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* ── Mobile Menu Drawer ── */
+.nav-mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 280px;
+  height: 100vh;
+  background: var(--pink);
+  z-index: 300;
+  padding: 80px 32px 40px;
+  transform: translateX(100%);
+  transition: transform .35s cubic-bezier(.4,0,.2,1);
+  box-shadow: -8px 0 32px rgba(43,26,0,.18);
+}
+
+.nav-mobile-menu.open {
+  transform: translateX(0);
+}
+
+.nav-mobile-menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-mobile-menu ul a {
+  display: block;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--white);
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+  transition: color .2s, padding-left .2s;
+}
+
+.nav-mobile-menu ul a:hover {
+  color: var(--yellow);
+  padding-left: 8px;
+}
+
+.nav-cta-mobile {
+  display: inline-block;
+  margin-top: 16px;
+  background: var(--yellow) !important;
+  color: var(--brown) !important;
+  padding: 14px 28px;
+  border-radius: var(--radius-pill);
+  font-weight: 800 !important;
+  font-size: 1rem;
+  text-align: center;
+  width: 100%;
+  border-bottom: none !important;
+}
+
+.nav-cta-mobile:hover {
+  background: var(--yellow-d) !important;
+}
+
+/* Overlay escuro por trás do drawer */
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(43,26,0,.5);
+  z-index: 290;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+
+.nav-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── Mobile: mostrar hamburger, esconder ul ── */
+@media (max-width: 860px) {
+  nav ul {
+    display: none;
+  }
+
+  .nav-hamburger {
+    display: flex;
+  }
+}

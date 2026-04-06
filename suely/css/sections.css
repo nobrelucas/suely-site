@@ -1,0 +1,733 @@
+/* ============================================================
+   SECTIONS.CSS — Produtos, Como Pedir, Sobre, Revenda, Galeria, Localização, CTA
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+/* ══════════════════════════════════════
+   PRODUTOS
+══════════════════════════════════════ */
+#produtos {
+  background: var(--white);
+  padding-top: 10px;
+  /* adicione — sobrescreve o padding: 88px 5vw do section global */
+
+}
+
+.produtos-header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.produtos-header .section-sub {
+  margin: 0 auto;
+}
+
+.produtos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 26px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Card base */
+.produto-card {
+  border-radius: var(--radius-lg);
+  padding: 34px 26px 30px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  transition: transform .25s, box-shadow .25s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Barra de cor no topo de cada card */
+.produto-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: var(--card-accent, var(--pink));
+}
+
+.produto-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.produto-card.destaque {
+  border: 3px solid var(--yellow);
+}
+
+/* Variantes de cor */
+.c-pink {
+  background: var(--pink-xl);
+  --card-accent: var(--pink);
+}
+
+.c-yellow {
+  background: var(--yellow-l);
+  --card-accent: var(--yellow-d);
+}
+
+.c-green {
+  background: #F0FFF4;
+  --card-accent: #2E7D32;
+}
+
+.produto-emoji {
+  font-size: 3rem;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.produto-nome {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.20rem;
+  color: var(--brown);
+  margin-bottom: 8px;
+}
+
+.produto-desc {
+  font-size: .93rem;
+  color: var(--brown-l);
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+.produto-preco {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.7rem;
+  color: var(--pink-d);
+}
+
+.produto-badge {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--brown);
+  font-size: .75rem;
+  font-weight: 800;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 12px;
+}
+
+.produtos-aviso {
+  text-align: center;
+  margin-top: 28px;
+  color: var(--brown-l);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+/* ══════════════════════════════════════
+   COMO PEDIR
+══════════════════════════════════════ */
+#como-pedir {
+  background: var(--yellow);
+  position: relative;
+  overflow: hidden;
+  background-image: url('../assets/images/derretido-amarelo.webp');
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+  background-position: center top;
+}
+
+#como-pedir::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--white);
+}
+
+.pedir-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.pedir-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.step {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-num {
+  min-width: 38px;
+  height: 38px;
+  background: var(--pink);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.step h4 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  color: var(--brown);
+  margin-bottom: 3px;
+  font-size: .97rem;
+}
+
+.step p {
+  font-size: .88rem;
+  color: var(--brown-l);
+  line-height: 1.5;
+}
+
+.pedir-canais {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.canal-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: var(--brown);
+  transition: transform .2s, box-shadow .2s;
+  border-left: 6px solid var(--canal-color, var(--pink));
+}
+
+.canal-card:hover {
+  transform: translateX(6px);
+  box-shadow: 0 10px 30px rgba(43, 26, 0, .12);
+}
+
+.canal-icon {
+  font-size: 1.9rem;
+  min-width: 42px;
+  text-align: center;
+}
+
+.canal-titulo {
+  font-weight: 800;
+  font-size: .97rem;
+  margin-bottom: 2px;
+}
+
+.canal-desc {
+  font-size: .85rem;
+  color: var(--brown-l);
+}
+
+/* ══════════════════════════════════════
+   SOBRE
+══════════════════════════════════════ */
+#sobre {
+  background: var(--cream);
+}
+
+.sobre-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.sobre-foto {
+  background: linear-gradient(145deg, var(--yellow) 0%, var(--pink) 100%);
+  border-radius: var(--radius-lg);
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Para quando for substituído por <img> real */
+.sobre-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+}
+
+.sobre-foto::after {
+  content: '📍 João Pessoa / PB';
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(43, 26, 0, .72);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  padding: 5px 16px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.sobre-stats {
+  display: flex;
+  gap: 14px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  flex: 1;
+  min-width: 88px;
+}
+
+.stat-num {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.7rem;
+  color: var(--pink);
+}
+
+.stat-label {
+  font-size: .78rem;
+  color: var(--brown-l);
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+/* ══════════════════════════════════════
+   REVENDA
+══════════════════════════════════════ */
+#revenda {
+  background: var(--white);
+}
+
+.revenda-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.revenda-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.revenda-card {
+  background: var(--pink-l);
+  border-radius: var(--radius-md);
+  padding: 28px 20px;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: border-color .2s, transform .2s;
+}
+
+.revenda-card:hover {
+  border-color: var(--pink);
+  transform: translateY(-4px);
+}
+
+.revenda-card .re {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.revenda-card h3 {
+  font-size: 1.05rem;
+  color: var(--brown);
+  margin-bottom: 4px;
+}
+
+.revenda-card p {
+  font-size: .86rem;
+  color: var(--brown-l);
+}
+
+/* ══════════════════════════════════════
+   GALERIA
+══════════════════════════════════════ */
+#galeria {
+  background: var(--yellow-l);
+}
+
+.galeria-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.gal-item {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: 400px;
+  /* altura fixa — todas as células ficam iguais */
+
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  box-shadow: var(--shadow-md);
+  transition: transform .25s;
+  cursor: pointer;
+  position: relative;
+}
+
+.gal-item:hover {
+  transform: scale(1.04);
+}
+
+/* Imagens reais quando adicionadas */
+.gal-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* corta e preenche sem distorcer */
+  object-position: center;
+  /* centraliza o ponto de corte */
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+/* Layout assimétrico da galeria */
+.gal-item:nth-child(1) {
+  background: linear-gradient(135deg, #FFD6EF, #FFAAD8);
+  grid-column: 1 / 3;
+  height: 400px;
+  /* mais alto por ser mais largo */
+}
+
+.gal-item:nth-child(2) {
+  background: linear-gradient(135deg, #FFF8D6, #FFE082);
+}
+
+.gal-item:nth-child(3) {
+  background: linear-gradient(135deg, #FFD6EF, #F48FB1);
+}
+
+.gal-item:nth-child(4) {
+  background: linear-gradient(135deg, #FFF8D6, #FFCC02);
+}
+
+.gal-item:nth-child(5) {
+  background: linear-gradient(135deg, #FFE4F4, #E91E8C);
+  grid-column: 2 / 4;
+  height: 400px;
+}
+
+.gal-note {
+  text-align: center;
+  margin-top: 16px;
+  font-size: .84rem;
+  color: var(--brown-l);
+  opacity: .6;
+}
+
+/* ══════════════════════════════════════
+   LOCALIZAÇÃO
+══════════════════════════════════════ */
+#localizacao {
+  background: var(--white);
+}
+
+.loc-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 52px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.info-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  border-left: 6px solid var(--pink);
+  box-shadow: var(--shadow-sm);
+}
+
+.info-card h3 {
+  font-size: 1rem;
+  color: var(--brown);
+  margin-bottom: 8px;
+}
+
+.info-card p {
+  color: var(--brown-l);
+  line-height: 1.7;
+  font-size: .93rem;
+}
+
+.info-card a {
+  color: var(--pink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.info-card a:hover {
+  text-decoration: underline;
+}
+
+/* Placeholder do mapa (remover quando inserir o iframe real) */
+.map-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  min-height: 340px;
+  background: linear-gradient(135deg, var(--yellow-l), var(--pink-l));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 24px;
+}
+
+.map-frame span {
+  font-size: 3rem;
+}
+
+.map-frame p {
+  font-weight: 700;
+  color: var(--pink-d);
+  font-size: .95rem;
+  max-width: 240px;
+  line-height: 1.5;
+}
+
+.map-frame small {
+  font-size: .8rem;
+  color: var(--brown-l);
+  line-height: 1.5;
+  max-width: 260px;
+}
+
+/* Substitua .map-frame por este bloco ao inserir o iframe real:
+   <iframe
+     src="https://www.google.com/maps/embed?pb=..."
+     width="100%" height="340"
+     style="border:0; border-radius:20px;"
+     allowfullscreen loading="lazy">
+   </iframe>
+*/
+
+/* ══════════════════════════════════════
+   CTA BAND
+══════════════════════════════════════ */
+#cta-band {
+  background: var(--pink);
+  padding: 72px 5vw;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#cta-band::before {
+  content: '🍦🍦🍦🍦🍦🍦🍦🍦🍦🍦🍦🍦🍦🍦🍦🍦🍦🍦🍦🍦';
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  font-size: 1.5rem;
+  opacity: .12;
+  letter-spacing: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#cta-band h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: #fff;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+#cta-band p {
+  color: rgba(255, 255, 255, .88);
+  font-size: 1.05rem;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+/* ── Responsive sections ── */
+@media (max-width: 860px) {
+
+  .pedir-inner,
+  .sobre-inner,
+  .loc-inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .galeria-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gal-item:nth-child(1),
+  .gal-item:nth-child(5) {
+    grid-column: 1 / 3;
+  }
+}
+
+@media (max-width: 480px) {
+  .galeria-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gal-item:nth-child(1),
+  .gal-item:nth-child(5) {
+    grid-column: 1;
+  }
+}
+
+/* ══════════════════════════════════════
+   CARROSSEL DE SABORES
+══════════════════════════════════════ */
+.sabores-carrossel {
+  max-width: 1100px;
+  margin: 40px auto 0;
+}
+
+.sabores-titulo {
+  text-align: center;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--brown-l);
+  margin-bottom: 20px;
+  opacity: .7;
+}
+
+.sabores-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 4px 20px;
+  /* esconde scrollbar visualmente mas mantém funcional */
+  scrollbar-width: none;
+}
+
+.sabores-track::-webkit-scrollbar {
+  display: none;
+}
+
+.sabor-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  width: 130px;
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+.sabor-item:hover {
+  transform: translateY(-4px);
+}
+
+.sabor-foto {
+  width: 110px;
+  height: 110px;
+  border-radius: 18px;
+  background: var(--pink-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.sabor-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sabor-nome {
+  font-weight: 800;
+  font-size: .9rem;
+  color: var(--brown);
+}
+
+.sabor-tag {
+  font-size: .72rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 50px;
+}
+
+.tag-pink   { background: var(--pink-l);   color: var(--pink-d); }
+.tag-yellow { background: var(--yellow-l); color: var(--yellow-d); }
+.tag-green  { background: #DCFCE7;         color: #166534; }
+/* ══════════════════════════════════════
+   SOBRE — correção de layout (grid 2 colunas)
+══════════════════════════════════════ */
+.sobre-texto {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sobre-sub2 {
+  margin-top: 14px;
+}
+
+/* Parceiros Instagram link */
+.revenda-card p a {
+  color: var(--pink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.revenda-card p a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,407 @@
+/* ============================================================
+   SABORES.CSS — Estilos exclusivos da página de sabores
+   ============================================================ */
+
+/* ── Page header da página de sabores ── */
+.sabores-page-header {
+  background: var(--pink);
+  padding: 10px 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  border-bottom: 4px solid var(--yellow);
+}
+
+.sabores-page-header .nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.sabores-page-header .nav-logo img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--yellow);
+  box-shadow: 0 4px 16px rgba(0,0,0,.2);
+}
+
+.sabores-page-header .nav-logo-text {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.05rem;
+  color: #fff;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+}
+
+.sabores-page-header .nav-logo-text small {
+  font-family: 'Nunito', sans-serif;
+  font-size: .7rem;
+  font-weight: 600;
+  opacity: .85;
+}
+
+.btn-consulta {
+    background: var(--yellow);
+    color: var(--brown);
+    padding: 14px 30px;
+    border-radius: var(--radius-pill);
+    font-weight: 800;
+    font-size: 1rem;
+    text-decoration: none;
+    box-shadow: 0 4px 18px rgba(233, 30, 140, .4);
+    transition: background .2s, transform .15s;
+    display: inline-block;
+}
+
+.btn-voltar:hover {
+  background: var(--yellow-d);
+  transform: translateX(-3px);
+}
+
+/* ── Hero da página de sabores ── */
+.sabores-hero {
+  background: var(--yellow);
+  padding: 56px 5vw 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.sabores-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: var(--pink);
+}
+
+.sabores-hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--pink);
+  opacity: .1;
+  pointer-events: none;
+}
+
+.sabores-hero-blob.b1 { width: 300px; height: 300px; top: -120px; right: -60px; }
+.sabores-hero-blob.b2 { width: 200px; height: 200px; bottom: -80px; left: -40px; }
+
+.sabores-hero-badge {
+  display: inline-block;
+  background: var(--pink);
+  color: #fff;
+  font-weight: 800;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  padding: 5px 18px;
+  margin-bottom: 16px;
+}
+
+.sabores-hero h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  color: var(--brown);
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.sabores-hero h1 em {
+  color: var(--pink);
+  font-style: normal;
+}
+
+.sabores-hero p {
+  color: var(--brown-l);
+  font-size: 1rem;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+}
+
+/* Drip inferior do hero */
+.sabores-hero-drip {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sabores-hero-drip svg {
+  display: block;
+  width: 100%;
+  height: 55px;
+}
+
+@media (max-width: 860px) {
+  .sabores-hero-drip svg { height: 38px; }
+}
+
+@media (max-width: 480px) {
+  .sabores-hero-drip svg { height: 26px; }
+}
+
+/* ── Filtros de categoria ── */
+.sabores-filtros {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 48px 5vw 0;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.filtro-btn {
+  background: var(--white);
+  color: var(--brown-l);
+  border: 2px solid var(--brown-l);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: .88rem;
+  cursor: pointer;
+  transition: all .2s;
+  font-family: 'Nunito', sans-serif;
+}
+
+.filtro-btn:hover,
+.filtro-btn.ativo {
+  background: var(--pink);
+  color: #fff;
+  border-color: var(--pink);
+}
+
+/* ── Seções de categoria ── */
+.sabores-secao {
+  padding: 56px 5vw;
+}
+
+.sabores-secao:nth-child(even) {
+  background: var(--white);
+}
+
+.sabores-secao-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sabores-secao-header::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(to right, var(--pink-l), transparent);
+  border-radius: 2px;
+}
+
+.secao-icone {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.secao-info h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.6rem;
+  color: var(--brown);
+  line-height: 1.1;
+}
+
+.secao-info p {
+  font-size: .88rem;
+  color: var(--brown-l);
+  margin-top: 2px;
+}
+
+/* ── Grid de cards de sabor ── */
+.sabores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── Card individual de sabor ── */
+.sabor-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform .25s, box-shadow .25s;
+  border: 2px solid transparent;
+}
+
+.sabor-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--pink-l);
+}
+
+/* Foto do sabor */
+.sabor-card-foto {
+  width: 100%;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.8rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Quando tiver foto real, a imagem preenche o container */
+.sabor-card-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+/* Variantes de fundo por categoria */
+.sabor-card.cat-gourmet .sabor-card-foto   { background: linear-gradient(135deg, #FFD6EF, #FFAAD8); }
+.sabor-card.cat-premium .sabor-card-foto   { background: linear-gradient(135deg, #FFF8D6, #FFE082); }
+.sabor-card.cat-self .sabor-card-foto      { background: linear-gradient(135deg, #DCFCE7, #A7F3C0); }
+.sabor-card.cat-outros .sabor-card-foto    { background: linear-gradient(135deg, #EDE9FE, #C4B5FD); }
+
+/* Info do card */
+.sabor-card-info {
+  padding: 14px 16px 16px;
+}
+
+.sabor-card-nome {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.05rem;
+  color: var(--brown);
+  margin-bottom: 4px;
+}
+
+.sabor-card-desc {
+  font-size: .82rem;
+  color: var(--brown-l);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.sabor-card-tag {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 50px;
+}
+
+.tag-gourmet { background: var(--pink-l);   color: var(--pink-d); }
+.tag-premium { background: var(--yellow-l); color: var(--yellow-d); }
+.tag-self    { background: #DCFCE7;         color: #166534; }
+.tag-outros  { background: #EDE9FE;         color: #6D28D9; }
+
+/* ── CTA Whatsapp ── */
+.sabores-cta {
+  background: var(--pink);
+  padding: 56px 5vw;
+  text-align: center;
+}
+
+.sabores-cta h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.sabores-cta p {
+  color: rgba(255,255,255,.88);
+  font-size: 1rem;
+  margin-bottom: 26px;
+}
+
+/* ── Footer simplificado ── */
+.sabores-footer {
+  background: var(--brown);
+  color: rgba(255,255,255,.6);
+  padding: 24px 5vw;
+  text-align: center;
+  font-size: .84rem;
+}
+
+.sabores-footer a {
+  color: var(--yellow);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.sabores-footer a:hover {
+  text-decoration: underline;
+}
+
+#wa-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 500;
+  background: #25D366;
+  color: #fff;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 6px 24px rgba(37,211,102,.5);
+  animation: pulse-wa 2.5s ease-in-out infinite;
+  transition: transform .2s;
+}
+
+#wa-btn:hover {
+  transform: scale(1.12);
+  animation: none;
+}
+
+@keyframes pulse-wa {
+  0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,.5); }
+  50%       { box-shadow: 0 6px 44px rgba(37,211,102,.78); }
+}
+
+
+/* ── Responsivo ── */
+@media (max-width: 600px) {
+  .sabores-grid {
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 14px;
+  }
+
+  .sabor-card-foto {
+    height: 130px;
+    font-size: 3rem;
+  }
+
+  .sabores-filtros {
+    gap: 8px;
+  }
+
+  .filtro-btn {
+    font-size: .8rem;
+    padding: 6px 14px;
+  }
+}
