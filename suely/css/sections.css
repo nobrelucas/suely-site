@@ -241,6 +241,144 @@
   color: var(--brown-l);
 }
 
+
+/* Parceiros Instagram link */
+.revenda-card p a {
+  color: var(--pink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.revenda-card p a:hover {
+  text-decoration: underline;
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   REVENDA â€” Lista tipogrÃ¡fica por bairro
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+#revenda {
+  background: var(--white);
+}
+
+.revenda-header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+/* Container principal da lista */
+.revenda-lista-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+/* Linha de bairro */
+.revenda-bairro {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 14px 20px;
+  border-bottom: 1.5px solid var(--pink-l);
+  transition: background .18s;
+}
+
+/* Bairros na coluna da direita recebem borda-left separadora */
+.revenda-bairro:nth-child(odd) {
+  border-right: 1.5px solid var(--pink-l);
+}
+
+.revenda-bairro:hover {
+  background: var(--pink-xl);
+}
+
+/* Nome do bairro */
+.rb-nome {
+  font-family: 'Fredoka One', cursive;
+  font-size: .97rem;
+  color: var(--brown);
+  white-space: nowrap;
+  min-width: 130px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Linha pontilhada entre bairro e handles */
+.rb-nome::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  bottom: 4px;
+  width: 100vw;
+  height: 1px;
+  display: none; /* usada sÃ³ no layout de 1 coluna */
+}
+
+
+/* Container dos handles */
+.rb-lojas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+
+/* Handle clicÃ¡vel */
+.rb-loja {
+  font-family: 'Nunito', sans-serif;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--pink-d);
+  text-decoration: none;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--pink-l);
+  background: transparent;
+  transition: background .18s, color .18s, border-color .18s, transform .15s;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.rb-loja:hover {
+  background: var(--pink);
+  color: #fff;
+  border-color: var(--pink);
+  transform: translateY(-1px);
+}
+
+
+.rb-loja--plain:hover {
+  background: var(--cream);
+  color: var(--brown-l);
+  border-color: transparent;
+  transform: none;
+}
+
+/* â”€â”€ Responsive â”€â”€ */
+@media (max-width: 640px) {
+  .revenda-lista-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .revenda-bairro:nth-child(odd) {
+    border-right: none;
+  }
+
+  .revenda-bairro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 4px;
+  }
+
+  .rb-nome {
+    min-width: auto;
+    font-size: 1rem;
+  }
+}
+
+
 /* ══════════════════════════════════════
    SOBRE
 ══════════════════════════════════════ */
@@ -303,7 +441,7 @@
 }
 
 .stat {
-  background: var(--white);
+  background: var(--pink-xl);
   border-radius: var(--radius-md);
   padding: 16px 18px;
   text-align: center;

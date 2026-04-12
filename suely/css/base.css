@@ -116,16 +116,20 @@ section {
 
 /* ── Botões ── */
 .btn-primary {
-  background: var(--pink);
-  color: #fff;
-  padding: 14px 30px;
-  border-radius: var(--radius-pill);
-  font-weight: 800;
-  font-size: 1rem;
-  text-decoration: none;
-  transition: background .2s, transform .15s;
-  display: inline-block;
+    background: var(--pink);
+    color: #fff;
+    padding: 14px 30px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    font-size: .97rem;
+    text-decoration: none;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 18px rgba(232, 24, 90, .32);
 }
+
 
 .btn-primary:hover {
   background: var(--pink-d);
@@ -133,19 +137,33 @@ section {
 }
 
 .btn-secondary {
-  background: var(--white);
-  color: var(--pink);
-  padding: 14px 30px;
-  border-radius: var(--radius-pill);
-  font-weight: 800;
-  font-size: 1rem;
-  text-decoration: none;
-  border: 2.5px solid var(--pink);
-  transition: border-color .2s, color .2s, transform .15s;
-  display: inline-block;
+    background: transparent;
+    color: var(--pink)  ;
+    padding: 13px 28px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    font-size: .97rem;
+    text-decoration: none;
+    border: 2px solid var(--pink);
+    transition: background .2s, color .2s, transform .15s;
+    display: inline-block;
+     animation: pulse-btn 1.3s ease-in-out infinite;
+}
+
+@keyframes pulse-btn {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.03)
+    }
+    100% {
+        transform: scale(1);
+    }
 }
 
 .btn-secondary:hover {
+  background:pink;
   border-color: var(--pink);
   color: var(--pink);
   transform: translateY(-2px);

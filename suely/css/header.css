@@ -90,6 +90,7 @@ nav ul a.active {
 }
 
 .nav-cta:hover {
+  color: var(--brown) !important;
   background: var(--yellow-d) !important;
   transform: translateY(-1px) !important;
 }

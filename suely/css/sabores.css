@@ -379,10 +379,16 @@
 }
 
 @keyframes pulse-wa {
-  0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,.5); }
-  50%       { box-shadow: 0 6px 44px rgba(37,211,102,.78); }
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.12);
+    }
+    100% {
+        transform: scale(1);
+    }
 }
-
 
 /* ── Responsivo ── */
 @media (max-width: 600px) {

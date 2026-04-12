@@ -127,7 +127,7 @@
 .hero-mascot video {
   width: 275px;
   height: auto;
-  animation: float-mascot 3s ease-in-out infinite;
+  animation: float-mascot 3.5s ease-in-out infinite;
 }
 
 /* ── Responsive ── */
@@ -164,5 +164,5 @@
 /* ── Animação flutuante do mascote (keyframes faltante) ── */
 @keyframes float-mascot {
   0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(-14px); }
+  50%       { transform: translateY(-10px); }
 }
